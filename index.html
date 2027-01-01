@@ -19,8 +19,15 @@
 #room .pet{width:22%;height:19%;transition:left .75s,top .75s;z-index:2;display:grid;place-items:center;align-content:end}
 .pet svg,.pet img{display:block;width:18cqw;height:27cqw;object-fit:contain;filter:drop-shadow(0 .6cqw .3cqw #994b3622);animation:bob 3s ease-in-out infinite}.pet label{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:2.65cqw;padding:.6cqw 1.3cqw;border-radius:4cqw;background:#fffbefef;white-space:nowrap;max-width:19cqw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.pet sup{position:absolute;right:-1cqw;top:0;font-size:4cqw;pointer-events:none}#room .pet{width:20%;height:27cqw;align-content:center}#room .pet.sleep svg{rotate:-12deg}@keyframes bob{50%{transform:translateY(-.9cqw) rotate(2deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #bar{padding:13px 16px;font-size:13px}#bar button{padding:8px 12px}nav{padding:10px 8px;border-top:1px solid #eddac7}nav button{background:none;font-size:12px;padding:5px 0;flex:1}nav span{display:block;font-size:24px}dialog{border:0;border-radius:25px;padding:20px;width:min(94%,450px);max-height:87dvh;background:#fffaf2;color:inherit;box-shadow:0 20px 50px #37201533}dialog::backdrop{background:#48332b66}h3{margin:0;font-size:19px}h4{margin:16px 0 6px}input,textarea{display:block;width:100%;background:white;border:1px solid #e6cdbb;border-radius:14px;padding:11px;margin:9px 0;font-size:16px}textarea{min-height:92px}article{padding:13px;background:white;border:1px solid #eee0ce;border-radius:17px;margin-top:11px;overflow-wrap:anywhere}article img{width:100%;border-radius:10px}article p{white-space:pre-wrap;margin:6px 0}article button{font-size:12px;padding:6px 10px}.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#msg{position:fixed;bottom:10vh;margin:auto;left:0;right:0;width:fit-content;max-width:90%;background:#65473f;color:white;border-radius:18px;padding:9px 15px;z-index:9}#msg:empty{display:none}#err{color:#a33;white-space:pre-line;font-size:13px}#hint{text-align:center;font-size:12px;padding:0 5px 9px;color:#85675b}
+#live{background:#f6edde;color:#725744;text-align:center;font-size:12px;padding:5px;overflow-wrap:anywhere}
+#room .pet:before{content:"";position:absolute;inset:-2.5cqw -1.6cqw -4.8cqw;border-radius:40%}
+#room .pet label{pointer-events:auto;cursor:pointer}
+#room .pet:active{transform:scale(.93)}
+#room .pet>*{user-select:none}
+#room .pet svg{pointer-events:none}
+#room .pet:focus-visible{outline:2px solid #a74e56}
 </style>
-<main><header><div><b>团子之家</b><small id="days"></small></div><div><button onclick="panel('声音')" id="sound">♫</button> <button onclick="settings()" id="mode"></button></div></header>
+<main><header><div><b>团子之家</b><small id="days"></small></div><div><button onclick="panel('声音')" id="sound">♫</button> <button onclick="settings()" id="mode"></button></div></header><div id="live" role="status"></div>
 <div id="room">
 <i class="rug"></i><button class="window" aria-label="切换昼夜" onclick="light()"></button><i class="curt"></i><i class="curt" style="left:63%;transform:scaleX(-1)"></i>
 <button class="shelf solid obj" aria-label="相册" onclick="panel('相册')">🌄</button><button class="lamp" aria-label="开关灯" onclick="light()">🛋️</button><button class="board solid obj" aria-label="愿望" onclick="panel('愿望')">📝</button><button class="mail" aria-label="信箱" onclick="panel('信箱')">💌</button>
@@ -32,7 +39,7 @@
 <script>
 const $=x=>document.getElementById(x),box=$('box'),B=$('body'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),get=k=>localStorage.getItem('tz:'+k),set=(k,v)=>localStorage.setItem('tz:'+k,v),actions=['在地毯上','睡觉中','窝在沙发','正在看书','吃点心'],moods=['💗','💤','☕','📖','🍰'],tabs=['信箱','日记','愿望','相册','装扮'],hats=['小草','兔兔','小鸡','小猪','蝴蝶结','小花'],themes=['蜜桃','青提','芋泥','奶黄','天空'],colors=['#f2a8ae','#b9ce99','#ccb7df','#ffdf9e','#abd8ed'];
 let me=+(get('seat')||1),rows=JSON.parse(get('demo')||'[]'),url=get('url'),key=get('key'),token='',timer,busy=false,night=null,ctx,music,fx=true;
-const latest=(k,s)=>rows.find(e=>e.kind===k&&(!s||e.seat===s))?.val,nameOf=s=>latest('name',s)||('团子'+(s===1?'一':'二')),btn=(t,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+t+'</button>',today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+const latest=(k,s)=>k==="act"&&s===me&&pending!==null?pending:rows.find(e=>e.kind===k&&(!s||e.seat===s))?.val,nameOf=s=>latest('name',s)||('团子'+(s===1?'一':'二')),btn=(t,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+t+'</button>',today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 function toast(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',2500)}
 function fail(e){let t=e.message||String(e);if(box.open)$('err').textContent=t;else toast(t)}
 window.addEventListener('unhandledrejection',e=>fail(e.reason));
@@ -66,7 +73,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" aria-hidde
 (h===4?bow:h===5?'<path fill="#ffc3ce" d="M45 52C23 32 15 60 30 62C8 77 34 87 41 75C60 88 69 65 55 62C64 41 46 40 45 52Z"/><circle cx="42" cy="63" r="6" fill="#ffe695"/>':'')+prop+
 (sit?'<ellipse cx="59" cy="216" rx="14" ry="13"/><ellipse cx="101" cy="216" rx="14" ry="13"/>':'')+'</g></svg>'
 }
-function render(){
+function render(){statusLine();
 let d=latest('date'),diff=(Date.parse(today())-Date.parse(d))/86400000;
 $('days').textContent=d?'相恋第 '+(1+diff)+' 天 ♡':'在设置里填写纪念日';
 $('mode').textContent=token?'我的设置':'试玩 · 登录';
@@ -75,30 +82,166 @@ for(let k of ['bed','sofa','rug','cur'])r.style.setProperty('--'+k,colors[latest
 for(let s of [1,2]){
 let a=+(latest('act',s)||0),same=a===+(latest('act',3-s)||0),[x,y]=[[40,65],[18,33],[67,37],[16,64],[56,62]][a],p=$('p'+s),hat=latest('hat',s)||(s===2?'4':'0'),pic=latest('pic'+hat,s);
 p.style.left=(x+(same?(s===1?-10:10):0))+'%';p.style.top=y+'%';p.classList.toggle('sleep',a===1);
-p.innerHTML=(pic&&pic.startsWith('data:image/')?'<img alt="" src="'+esc(pic)+'">':sprite(a,+hat,s))+'<sup>'+(a?moods[a]:'')+'</sup><label>'+esc(nameOf(s))+(s===me?' · 我':'')+'</label>'}
+let markup=(pic&&pic.startsWith('data:image/')?'<img alt="" src="'+esc(pic)+'">':sprite(a,+hat,s))+'<sup>'+(a?moods[a]:'')+'</sup><label>'+esc(nameOf(s))+(s===me?' · 我':'')+'</label>';if(p._art!==markup){p.innerHTML=markup;p._art=markup}}
 $('state').innerHTML='<b>'+esc(nameOf(me))+'</b> · '+actions[+(latest('act',me)||0)]+'<small>'+esc(nameOf(3-me))+' · '+actions[+(latest('act',3-me)||0)]+'</small>';
 let fresh=rows.some(e=>e.kind==='信箱'&&e.seat!==me&&!latest('read'+e.id,me));
 $('nav').innerHTML=tabs.map((t,i)=>btn('<span>'+['💌','📔','🌠','🖼️','👒'][i]+'</span>'+t+(!i&&fresh?' •':''),"panel('"+t+"')")).join('');
 $('hint').textContent=fresh?'有新消息，去信箱看看吧':'点床、沙发、书和蛋糕，让团子动起来'}
 async function api(path,method='GET',data,extra={}){
-let res=await fetch(url+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined});
+let res=await fetch(url+path,{cache:'no-store',method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined});
 if(!res.ok)throw Error(res.status===401?'登录失败或已过期，请重新登录':'请求失败 '+res.status+'，请检查配置和账号权限。');
 let t=await res.text();return t?JSON.parse(t):null}
 const rest='/rest/v1/home_events';
+let epoch=0,ws,refreshToken='',expiry=0,refreshTask,renew,retry,pulse,watch,tries=0,online=false,ready=false,peers=new Set(),pending=null,serial=0,queue=Promise.resolve(),removed=new Set(),syncJob;
+const topic='realtime:tuanzi-v12';
+function statusLine(note){
+$('live').textContent=token?(note||(!ready?'正在连接…':(online?'🟢 '+nameOf(3-me)+' 也在家':'☾ '+nameOf(3-me)+' 暂时离开了'))):'V1.2 · 本机试玩';
+}
+function update(){
+render();statusLine();
+if(box.open&&$('feed'))refreshFeed($('title').textContent)
+}
+function merge(list){
+let m=new Map(rows.map(r=>[+r.id,r]));
+for(let r of list)if(!removed.has(+r.id))m.set(+r.id,r);
+rows=[...m.values()].sort((a,b)=>b.id-a.id)
+}
+function drop(id){removed.add(+id);rows=rows.filter(r=>+r.id!==+id)}
 async function sync(){
-if(!token||busy)return;let session=token,all=[];
-for(let i=0;;i+=100){let part=await api(rest+'?select=*&order=id.desc&limit=100&offset='+i);all.push(...part);if(part.length<100)break}
-if(session===token&&!busy){rows=all;render()}}
-async function save(kind,val){
-if(busy)throw Error('正在保存，请稍候');busy=true;
-try{let event={seat:me,kind,val:String(val)},next;
-if(token){let result=await api(rest,'POST',event,{Prefer:'return=representation'});next=[result[0],...rows]}
-else{next=[{...event,id:Date.now(),stamp:new Date().toISOString()},...rows];set('demo',JSON.stringify(next))}
-rows=next;render();if(fx&&ctx)tone(660,.1)
-}finally{busy=false}}
-async function remove(id){if(!confirm('删除这条记录？'))return;
-if(token)await api(rest+'?id=eq.'+id,'DELETE');let next=rows.filter(e=>e.id!==id);if(!token)set('demo',JSON.stringify(next));rows=next;render();panel($('title').textContent)}
-async function act(a){await save('act',a);box.close();toast(actions[a])}
+if(!token)return;
+if(syncJob)return syncJob;
+const g=epoch;
+const job=(async()=>{
+let ids=new Set(),before=rows.map(r=>+r.id),cursor=0;
+for(;;){
+let data=await api(rest+'?select=id&id=gt.'+cursor+'&order=id.asc&limit=500');
+if(g!==epoch)return;
+for(let r of data)ids.add(+r.id);
+if(!data.length||data.length<500)break;
+cursor=data.at(-1).id
+}
+let have=new Set(rows.map(r=>+r.id)),needed=[...ids].filter(id=>!have.has(id));
+for(let i=0;i<needed.length;i+=30){
+let part=await api(rest+'?select=*&id=in.('+needed.slice(i,i+30).join(',')+')');
+if(g!==epoch)return;merge(part)
+}
+for(let id of before)if(!ids.has(id))drop(id);
+update()
+})();
+syncJob=job;try{await job}finally{if(syncJob===job)syncJob=null}
+}
+function stop(){
+clearTimeout(retry);clearInterval(pulse);clearTimeout(watch);
+let old=ws;ws=null;if(old)old.close();ready=online=false;peers.clear()
+}
+function reconnect(){
+stop();if(!token||document.hidden)return;
+statusLine('连接中断 · 自动重连中');
+retry=setTimeout(connect,Math.min(20000,1000*2**Math.min(tries++,5)))
+}
+function credentials(a){
+token=a.access_token;refreshToken=a.refresh_token;expiry=Date.now()+1000*(a.expires_in||3600);
+clearTimeout(renew);renew=setTimeout(()=>refreshSession().catch(fail),Math.max(5000,expiry-Date.now()-90000))
+}
+async function refreshSession(){
+if(refreshTask)return refreshTask;
+const g=epoch;
+let task=(async()=>{
+try{
+let r=await fetch(url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:refreshToken})});
+if(g!==epoch)return;
+if(r.status===400||r.status===401){reset();box.close();throw Error('登录已过期，请重新登录')}
+if(!r.ok)throw Error('登录续期失败');
+let a=await r.json();if(g===epoch){credentials(a);connect()}
+}catch(e){if(g===epoch){stop();statusLine('网络异常 · 正在重试');clearTimeout(renew);renew=setTimeout(()=>refreshSession().catch(fail),10000)}throw e}
+})();
+refreshTask=task;try{await task}finally{if(task===refreshTask)refreshTask=null}
+}
+function connect(){
+stop();if(!token||document.hidden)return;
+if(Date.now()>expiry-30000){refreshSession().catch(fail);return}
+statusLine();let sock=ws=new WebSocket(url.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(key)+'&vsn=1.0.0');
+const members=new Map();let seq=0,outstanding='',joined=false,tracked=false,subscribed=false,gotState=false,trackRef='',ack=false;
+function send(event,payload,t=topic){
+let ref=String(++seq);sock.send(JSON.stringify({topic:t,event,payload,ref,join_ref:t===topic?'1':null}));return ref
+}
+function check(){
+if(ws!==sock)return;
+if(joined&&(tracked||peers.has(String(me)))&&subscribed&&gotState&&ack){ready=true;tries=0;clearTimeout(watch)}
+online=peers.has(String(3-me));statusLine()
+}
+watch=setTimeout(()=>{if(sock===ws&&!ready)reconnect()},18000);
+sock.onopen=()=>{
+if(sock!==ws)return;
+send('phx_join',{access_token:token,config:{private:true,broadcast:{ack:false,self:false},presence:{enabled:true,key:String(me)},postgres_changes:[{event:'*',schema:'public',table:'home_events'}]}});
+pulse=setInterval(()=>{if(ws!==sock)return;if(outstanding||sock.readyState!==1)return reconnect();outstanding=send('heartbeat',{},'phoenix')},22000)
+};
+sock.onclose=()=>{if(ws===sock)reconnect()};
+sock.onerror=()=>{if(ws===sock)reconnect()};
+sock.onmessage=async ev=>{
+if(ws!==sock)return;
+try{
+let {event,payload:p,ref}=JSON.parse(ev.data);
+if(event==='phx_error'||event==='phx_close'||p?.status==='error')return reconnect();
+if(event==='phx_reply'){
+if(ref===outstanding)outstanding='';
+if(ref==='1'){joined=true;trackRef=send('presence',{type:'presence',event:'track',payload:{seat:me}})}
+else if(ref===trackRef)tracked=true
+}
+if(event==='system'&&p.status==='ok'&&p.extension==='postgres_changes'){
+subscribed=true;await sync();ack=true
+}
+if(event==='presence_state'){members.clear();for(let [k,v] of Object.entries(p))members.set(k,new Set(v.metas.map(x=>x.phx_ref)));peers=new Set(members.keys());gotState=true}
+if(event==='presence_diff'){
+for(let [k,v] of Object.entries(p.joins||{})){let a=members.get(k)||new Set();for(let x of v.metas)a.add(x.phx_ref);members.set(k,a)}
+for(let [k,v] of Object.entries(p.leaves||{})){let a=members.get(k);if(a){for(let x of v.metas)a.delete(x.phx_ref);if(!a.size)members.delete(k)}}
+peers=new Set(members.keys())
+}
+if(event==='postgres_changes'){
+let d=p.data;
+if(d.type==='DELETE')drop(d.old_record.id);
+else{
+let r=d.record;if(!r?.id)return;
+if(typeof r.val!=='string'||d.errors?.length){
+let found=await api(rest+'?select=*&id=eq.'+r.id);if(ws!==sock)return;r=found[0];if(!r)return
+}
+let fresh=!rows.some(e=>+e.id===+r.id);merge([r]);
+if(fresh&&r.seat!==me&&r.kind==='信箱'){
+let t=r.val.startsWith('♡ ')?r.val:'💌 收到一封新信';toast(t);
+$('p'+me).animate?.([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],{duration:480})
+}
+}
+update()
+}
+check()
+}catch(e){if(ws===sock)reconnect()}
+}
+}
+function save(kind,val){
+let g=epoch;
+let work=queue.then(async()=>{
+if(g!==epoch)return;
+let event={seat:me,kind,val:String(val)};
+if(token){
+let result=await api(rest,'POST',event,{Prefer:'return=representation'});
+if(g!==epoch)return;merge(result)
+}else{
+let next=[{...event,id:Math.max(Date.now(),(rows[0]?.id||0)+1),stamp:new Date().toISOString()},...rows];
+set('demo',JSON.stringify(next));rows=next
+}
+update();if(fx&&ctx)tone(660,.1)
+});
+queue=work.catch(()=>{});return work
+}
+async function remove(id){
+if(!confirm('删除这条记录？'))return;
+let g=epoch;if(token)await api(rest+'?id=eq.'+id,'DELETE');if(g!==epoch)return;
+drop(id);if(!token)set('demo',JSON.stringify(rows));update()
+}
+async function act(a){
+let n=++serial;pending=String(a);box.close();render();toast(actions[a]);
+try{await save('act',a)}finally{if(n===serial){pending=null;render()}}
+}
 function pet(s){if(s===me)modal('今天想做什么？','<div class="opts">'+actions.map((v,i)=>btn(moods[i]+v,'act('+i+')')).join('')+'</div>'+btn('去换装',"panel('装扮')"));
 else modal('给 '+nameOf(s)+' 留个小动作','<div class="opts">'+['抱抱','亲亲','摸摸头','盖被子','送一束花','喂一口蛋糕','想你了'].map((v,i)=>btn(['🫂','💋','🤍','🌙','🌷','🍰','💭'][i]+v,"sendGift('"+v+"')")).join('')+'</div><small>她下次打开信箱就能看到。</small>')}
 async function sendGift(v){await save('信箱','♡ '+v);box.close();toast('已送到她的信箱 ♡')}
@@ -119,16 +262,24 @@ async function uploadPet(){await pick('pic'+(latest('hat',me)||0),await photo(32
 async function post(t){let v=$('text').value.trim();if(t==='相册')v=JSON.stringify({photo:await photo(1000),caption:v});if(!v)throw Error('先写点什么吧');await save(t,v);panel(t)}
 function settings(){modal(token?'我的设置':'本机试玩','<small>'+(token?'双人小屋 · '+esc(nameOf(me)):'试玩记录仅保存在这里，登录后不会上传。')+'</small><input id="nick" maxlength="10" placeholder="我的名字" value="'+esc(latest('name',me))+'"><label>在一起的第一天<input id="date" type="date" max="'+today()+'" value="'+esc(latest('date'))+'"></label><div class="opts">'+btn('保存资料','profile()',true)+(token?btn('同步一次','manualSync()')+btn('退出登录','logout()'):btn('切换试玩身份','swap()'))+'</div>'+(token?'':'<h4>进入双人小屋</h4><small>首次填写项目网址和 Publishable key。请勿输入 secret key。</small><input id="url" placeholder="https://项目编号.supabase.co" value="'+esc(url)+'"><input id="key" placeholder="sb_publishable_…" value="'+esc(key)+'"><input id="email" autocomplete="username" type="email" placeholder="自己的邮箱"><input id="pw" autocomplete="current-password" type="password" placeholder="自己的密码">'+btn('登录','login()',true)))}
 async function profile(){let n=$('nick').value.trim(),d=$('date').value;if(d&&d>today())throw Error('纪念日不能在未来');if(n&&n!==nameOf(me))await save('name',n);if(d&&d!==latest('date'))await save('date',d);box.close()}
-function swap(){me=3-me;set('seat',me);box.close();render()}
+function swap(){removed.clear();me=3-me;set('seat',me);box.close();render()}
 async function login(){
 let u=$('url').value.trim().replace(/\/$/,''),k=$('key').value.trim();
 if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(u)||!/^sb_publishable_[\w-]+$/.test(k))throw Error('请核对项目网址和公开密钥');
-url=u;key=k;let a=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pw').value});token=a.access_token;
-try{let member=await api('/rest/v1/home_members?select=seat');if(!member.length)throw Error('该账号没有小屋权限');me=member[0].seat;set('url',url);set('key',key);rows=[];await sync();box.close();B.innerHTML='';toast('欢迎回家');if(!latest('name',me))settings()}catch(e){reset();throw e}}
-function reset(){token='';rows=JSON.parse(get('demo')||'[]');me=+(get('seat')||1);render()}
+url=u;key=k;if(token)return;let a=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pw').value});epoch++;removed.clear();credentials(a);
+try{let member=await api('/rest/v1/home_members?select=seat');if(!member.length)throw Error('该账号没有小屋权限');me=member[0].seat;set('url',url);set('key',key);rows=[];await sync();connect();box.close();B.innerHTML='';toast('欢迎回家');if(!latest('name',me))settings()}catch(e){reset();throw e}}
+function reset(){epoch++;serial++;pending=null;clearTimeout(renew);stop();syncJob=null;refreshTask=null;removed.clear();refreshToken='';token='';rows=JSON.parse(get('demo')||'[]');me=+(get('seat')||1);render()}
 function logout(){api('/auth/v1/logout','POST').catch(()=>{});reset();B.innerHTML='';box.close()}
 async function manualSync(){await sync();box.close();toast('已同步')}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(token)connect()});
+window.addEventListener('online',()=>{if(token)connect()});
+window.addEventListener('offline',()=>{if(token){stop();statusLine('网络已断开')}})
+window.addEventListener('pagehide',stop);
+window.addEventListener('pageshow',()=>{if(token&&!ws)connect()});
+$('room').addEventListener('click',e=>{
+let candidates=[1,2].map(i=>{let r=$('p'+i).getBoundingClientRect();return {i,d:Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2),inside:e.clientX>=r.left-5&&e.clientX<=r.right+5&&e.clientY>=r.top-6&&e.clientY<=r.bottom+13}}).filter(p=>p.inside);
+if(e.detail&&candidates.length===2&&e.target.closest('.pet')){e.stopPropagation();pet(candidates.sort((a,b)=>a.d-b.d)[0].i)}
+},true);
 function audio(){ctx??=new AudioContext();ctx.resume()}
 function tone(f,d){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start();o.stop(t+d)}
 function play(){audio();if(music){clearInterval(music);music=null}else{let i=0;const tune=[392,494,587,0,440,659,587,494,330,392,494,0,440,392,294,0];let tick=()=>{let f=tune[i++%16];if(f)tone(f,1.3)};tick();music=setInterval(tick,520)}panel('声音')}
