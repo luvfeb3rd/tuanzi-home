@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><title>团子之家</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4e8dc;color:#61483e;font:15px/1.6 system-ui,"PingFang SC",sans-serif}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:18px;padding:10px 15px;background:#f8ebdc;font-weight:600;touch-action:manipulation}button:active{filter:brightness(.92)}button:disabled{opacity:.55}main{max-width:490px;margin:auto;background:#fffaf1;min-height:100svh;box-shadow:0 0 60px #90634518;padding-bottom:env(safe-area-inset-bottom)}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}header{padding:18px 18px 13px}header b{font-size:21px;letter-spacing:2px}small{display:block;color:#896e63;font-size:12px}header button{padding:7px 12px;font-size:13px}.pink,.on{background:#a74e56;color:white}
+#room{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1/1.11;container-type:inline-size;background:repeating-linear-gradient(90deg,#fff3dd 0 5%,#ffeed8 5% 10%);--wood:#dfa979;--line:#98694f;--bed:#f2a8ae;--sofa:#b9ce99;--rug:#ffdf9e;--cur:#f7b9ae}
+#room:before{content:"";position:absolute;inset:58% 0 0;background:repeating-linear-gradient(#efc59c 0 1px,transparent 2px 7cqw),repeating-linear-gradient(90deg,#f6d5ae 0 23%,#edc69f 23% 23.4%,#f8d7b5 23.4% 45%);border-top:2cqw solid #d79f74}
+#room button{position:absolute;padding:0;background:none;font-size:5cqw;line-height:1.2}#room i{display:block;position:absolute;font-style:normal}#room .obj{filter:drop-shadow(0 1.3cqw .1cqw #955d3726)}.solid{border:.48cqw solid var(--line);border-radius:3cqw}
+#room .window{left:33%;top:6%;width:36%;height:31%;border:1.5cqw solid #fffaf1;border-radius:14cqw 14cqw 1cqw 1cqw;background:linear-gradient(#94d6ed,#ffefd1);box-shadow:0 0 0 .6cqw #b78967,0 2cqw #d9a375;overflow:hidden}
+.window:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 67% 26%,#fff3a9 0 11%,transparent 12%),radial-gradient(ellipse at 15% 115%,#9bc093 0 39%,transparent 40%),radial-gradient(ellipse at 91% 110%,#c5dba3 0 34%,transparent 35%)}.window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#fff9ec 48% 52%,transparent 52%),linear-gradient(transparent 53%,#fff9ec 53% 57%,transparent 57%)}
+#room.night .window{background:linear-gradient(#3e497e,#ae9bc9)}.night .window:before{background:none;content:"✧ ☾ ✧";color:#fff2b5;padding-top:6cqw}.night:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 36%,#fff09e44,transparent 28%),#47326b26}
+.curt{left:29%;top:7%;height:31%;width:10%;background:repeating-linear-gradient(90deg,var(--cur) 0 2cqw,#ffffff55 2cqw 2.6cqw),var(--cur);border-radius:50% 15% 40% 15%;clip-path:polygon(0 0,100% 0,75% 64%,98% 100%,0 100%)}.curt:after{content:"";position:absolute;inset:61% 0 32%;background:#fff4ce}
+#room .bed{left:4%;top:42%;width:48%;height:26%;background:var(--wood);border-radius:5cqw 5cqw 2cqw 2cqw}.bed i:first-child{inset:10% 8% 46%;background:#fffcf3}.bed i:last-child{inset:39% -2% 9%;background:radial-gradient(#fff8e4 18%,transparent 20%) 0 0/5cqw 5cqw,var(--bed);border-top:3cqw solid #fff8ed}
+#room .sofa{left:58%;top:46%;width:38%;height:22%;background:var(--sofa);border-radius:6cqw}.sofa i{inset:47% 0 7%;background:var(--sofa);box-shadow:inset 0 2cqw #fff4}.sofa:after{content:"";position:absolute;inset:36% -6% 3%;border:4cqw solid var(--sofa);border-top:0;border-radius:3cqw;box-shadow:0 .5cqw #906146}
+#room .rug{left:14%;top:69%;width:73%;height:25%;background:var(--rug);border-radius:50%;border:1.4cqw solid #fff6e5;outline:.45cqw dashed #c99668;outline-offset:-3cqw}
+#room .desk{left:68%;top:78%;width:29%;height:10%;background:#e7b689;border-radius:50%;box-shadow:0 2cqw #c88f60,0 5cqw #a2735544}.desk span{position:relative;top:-2cqw;font-size:8cqw}
+#room .shelf{left:5%;top:15%;width:19%;height:17%;background:#fff8eb;border:.9cqw solid #c89265;box-shadow:0 1cqw #bc8056;font-size:9cqw}
+#room .board{left:77%;top:10%;width:17%;height:16%;background:#e5bd8c;border:.8cqw solid #fffaf0;transform:rotate(4deg);font-size:8cqw}
+#room .mail{top:31%;left:77%;width:17%;height:11%;font-size:10cqw}
+#room .books{left:3%;top:75%;font-size:12cqw}#room .lamp{top:31%;left:7%;font-size:10cqw}
+#room .pet{width:22%;height:19%;transition:left .75s,top .75s;z-index:2;display:grid;place-items:center;align-content:end}
+.pet svg,.pet img{display:block;width:18cqw;height:27cqw;object-fit:contain;filter:drop-shadow(0 .6cqw .3cqw #994b3622);animation:bob 3s ease-in-out infinite}.pet label{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:2.65cqw;padding:.6cqw 1.3cqw;border-radius:4cqw;background:#fffbefef;white-space:nowrap;max-width:19cqw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.pet sup{position:absolute;right:-1cqw;top:0;font-size:4cqw;pointer-events:none}#room .pet{width:20%;height:27cqw;align-content:center}#room .pet.sleep svg{rotate:-12deg}@keyframes bob{50%{transform:translateY(-.9cqw) rotate(2deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bar{padding:13px 16px;font-size:13px}#bar button{padding:8px 12px}nav{padding:10px 8px;border-top:1px solid #eddac7}nav button{background:none;font-size:12px;padding:5px 0;flex:1}nav span{display:block;font-size:24px}dialog{border:0;border-radius:25px;padding:20px;width:min(94%,450px);max-height:87dvh;background:#fffaf2;color:inherit;box-shadow:0 20px 50px #37201533}dialog::backdrop{background:#48332b66}h3{margin:0;font-size:19px}h4{margin:16px 0 6px}input,textarea{display:block;width:100%;background:white;border:1px solid #e6cdbb;border-radius:14px;padding:11px;margin:9px 0;font-size:16px}textarea{min-height:92px}article{padding:13px;background:white;border:1px solid #eee0ce;border-radius:17px;margin-top:11px;overflow-wrap:anywhere}article img{width:100%;border-radius:10px}article p{white-space:pre-wrap;margin:6px 0}article button{font-size:12px;padding:6px 10px}.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#msg{position:fixed;bottom:10vh;margin:auto;left:0;right:0;width:fit-content;max-width:90%;background:#65473f;color:white;border-radius:18px;padding:9px 15px;z-index:9}#msg:empty{display:none}#err{color:#a33;white-space:pre-line;font-size:13px}#hint{text-align:center;font-size:12px;padding:0 5px 9px;color:#85675b}
+</style>
+<main><header><div><b>团子之家</b><small id="days"></small></div><div><button onclick="panel('声音')" id="sound">♫</button> <button onclick="settings()" id="mode"></button></div></header>
+<div id="room">
+<i class="rug"></i><button class="window" aria-label="切换昼夜" onclick="light()"></button><i class="curt"></i><i class="curt" style="left:63%;transform:scaleX(-1)"></i>
+<button class="shelf solid obj" aria-label="相册" onclick="panel('相册')">🌄</button><button class="lamp" aria-label="开关灯" onclick="light()">🛋️</button><button class="board solid obj" aria-label="愿望" onclick="panel('愿望')">📝</button><button class="mail" aria-label="信箱" onclick="panel('信箱')">💌</button>
+<button class="bed solid obj" aria-label="睡觉" onclick="act(1)"><i class="solid"></i><i class="solid"></i></button><button class="sofa solid obj" aria-label="坐沙发" onclick="act(2)"><i class="solid"></i></button><button class="desk solid" aria-label="吃东西" onclick="act(4)"><span>🍰</span></button><button class="books" aria-label="看书" onclick="act(3)">📚</button>
+<button class="pet" id="p1" onclick="pet(1)"></button><button class="pet" id="p2" onclick="pet(2)"></button></div>
+<div id="bar" class="row"><div id="state"></div><button onclick="pet(3-me)" class="pink">抱抱她</button></div><div id="hint">点床、沙发、书和蛋糕，让团子动起来</div>
+<nav id="nav"></nav></main>
+<dialog id="box"><div class="row"><h3 id="title"></h3><button onclick="box.close()">✕</button></div><div id="body"></div><div id="err" role="alert"></div></dialog><div id="msg" role="status"></div>
+<script>
+const $=x=>document.getElementById(x),box=$('box'),B=$('body'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),get=k=>localStorage.getItem('tz:'+k),set=(k,v)=>localStorage.setItem('tz:'+k,v),actions=['在地毯上','睡觉中','窝在沙发','正在看书','吃点心'],moods=['💗','💤','☕','📖','🍰'],tabs=['信箱','日记','愿望','相册','装扮'],hats=['小草','兔兔','小鸡','小猪','蝴蝶结','小花'],themes=['蜜桃','青提','芋泥','奶黄','天空'],colors=['#f2a8ae','#b9ce99','#ccb7df','#ffdf9e','#abd8ed'];
+let me=+(get('seat')||1),rows=JSON.parse(get('demo')||'[]'),url=get('url'),key=get('key'),token='',timer,busy=false,night=null,ctx,music,fx=true;
+const latest=(k,s)=>rows.find(e=>e.kind===k&&(!s||e.seat===s))?.val,nameOf=s=>latest('name',s)||('团子'+(s===1?'一':'二')),btn=(t,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+t+'</button>',today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+function toast(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',2500)}
+function fail(e){let t=e.message||String(e);if(box.open)$('err').textContent=t;else toast(t)}
+window.addEventListener('unhandledrejection',e=>fail(e.reason));
+function modal(t,h){$('title').textContent=t;B.innerHTML=h;$('err').textContent='';if(!box.open)box.showModal();box.scrollTop=0}
+function light(){night=!$('room').classList.contains('night');render()}
+function sprite(a,h,s){
+const sit=a===2||a===4, nap=a===1;
+const hood=['','#ffd8df','#ffdf83','#ffb4bc'][h];
+const ears=[
+'',
+'<path fill="#ffd8df" d="M36 68C-4 1 48-12 53 56M106 56C115-16 165 6 124 69"/><path stroke="#f199a6" stroke-width="7" d="M41 49L31 24M119 48L130 24"/>',
+'<path fill="#ffcc72" d="M64 51Q42 15 75 31Q91 5 97 29Q126 24 98 52"/>',
+'<path fill="#f5909f" d="M19 90Q-7 20 53 56M140 90Q169 20 108 56"/>'
+];
+const trim=[
+'','<path fill="#ff96ab" d="M75 61Q80 57 85 61Q80 68 75 61Z"/>',
+'<path fill="#ff9958" d="M69 62Q80 51 91 62Q80 70 69 62Z"/>',
+'<ellipse fill="#ff8f9d" cx="80" cy="61" rx="13" ry="8"/><path d="M75 60v2m10-2v2"/>'
+];
+const bow='<path fill="#facbd4" d="M79 55C14 2 20 116 79 67C142 112 145 0 79 55Z"/><g fill="white" stroke="none"><circle cx="48" cy="50" r="5"/><circle cx="56" cy="70" r="4"/><circle cx="108" cy="47" r="5"/><circle cx="114" cy="67" r="4"/></g><circle cx="80" cy="60" r="11" fill="#f6b3c3"/>';
+const leaf='<path d="M80 51V32"/><path fill="#9ae88c" d="M80 38C29 23 76-18 80 38C107-13 139 37 80 38Z"/>';
+let eyes=nap?'<path d="M46 112q7 6 14 0m40 0q7 6 14 0"/>':'<g fill="#86361c" stroke="none"><circle cx="55" cy="109" r="6.5"/><circle cx="105" cy="109" r="6.5"/></g>';
+let arms=a===0?'<path d="M51 168Q16 203 45 199L60 185M107 171Q153 144 154 164Q154 172 140 172Q125 171 111 185"/>':nap?'<path d="M51 169Q26 203 51 198L65 183M109 169Q134 203 109 198L95 183"/>':'<path d="M52 167Q18 184 60 190M108 167Q142 184 100 190"/>';
+let prop=a===3?'<path fill="#abd399" d="M80 177L48 170V198L80 206L112 198V170Z"/><path d="M80 177V206"/><path d="M50 181q-17 1-6 12q11 4 6-12M110 181q17 1 6 12q-11 4-6-12"/>':a===4?'<path fill="#ffb6bb" d="M59 181H101L98 199H62Z"/><path fill="#fff0c2" d="M59 190H101V195H59Z"/><circle fill="#ed6577" cx="80" cy="175" r="7"/>':'';
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" aria-hidden="true"><g fill="white" stroke="#89391e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="'+(s===2?'translate(160 0) scale(-1 1)':'')+'">'+
+'<path d="M52 149Q47 177 49 208Q47 238 68 227L72 218Q80 220 89 218Q96 241 110 224Q116 207 108 150Z"/>'+arms+
+(hood?ears[h]:'')+'<path fill="'+(hood||'white')+'" d="M55 167C-24 157 5 47 80 47C158 47 179 154 105 167"/>'+
+(hood?'<ellipse cx="80" cy="115" rx="60" ry="49" stroke-width="2.5"/><circle fill="#86361c" cx="58" cy="60" r="2"/><circle fill="#86361c" cx="102" cy="60" r="2"/>'+trim[h]:leaf)+
+'<g stroke="none" fill="#ffdac1"><ellipse cx="43" cy="118" rx="9" ry="5"/><ellipse cx="117" cy="118" rx="9" ry="5"/></g><path stroke="white" stroke-width="2" d="M41 117v2m4-2v2m70-2v2m4-2v2"/>'+eyes+
+(a===4||h===4?'<path fill="#f8aa9f" d="M74 116Q74 136 83 130Q90 127 85 116Z"/>':'')+'<path fill="none" d="M70 109C66 118 78 120 80 112C82 120 94 118 90 109"/>'+
+(h===4?bow:h===5?'<path fill="#ffc3ce" d="M45 52C23 32 15 60 30 62C8 77 34 87 41 75C60 88 69 65 55 62C64 41 46 40 45 52Z"/><circle cx="42" cy="63" r="6" fill="#ffe695"/>':'')+prop+
+(sit?'<ellipse cx="59" cy="216" rx="14" ry="13"/><ellipse cx="101" cy="216" rx="14" ry="13"/>':'')+'</g></svg>'
+}
+function render(){
+let d=latest('date'),diff=(Date.parse(today())-Date.parse(d))/86400000;
+$('days').textContent=d?'相恋第 '+(1+diff)+' 天 ♡':'在设置里填写纪念日';
+$('mode').textContent=token?'我的设置':'试玩 · 登录';
+let r=$('room'),h=(new Date().getUTCHours()+8)%24;r.classList.toggle('night',night??(h>=19||h<7));
+for(let k of ['bed','sofa','rug','cur'])r.style.setProperty('--'+k,colors[latest(k)]||'');
+for(let s of [1,2]){
+let a=+(latest('act',s)||0),same=a===+(latest('act',3-s)||0),[x,y]=[[40,65],[18,33],[67,37],[16,64],[56,62]][a],p=$('p'+s),hat=latest('hat',s)||(s===2?'4':'0'),pic=latest('pic'+hat,s);
+p.style.left=(x+(same?(s===1?-10:10):0))+'%';p.style.top=y+'%';p.classList.toggle('sleep',a===1);
+p.innerHTML=(pic&&pic.startsWith('data:image/')?'<img alt="" src="'+esc(pic)+'">':sprite(a,+hat,s))+'<sup>'+(a?moods[a]:'')+'</sup><label>'+esc(nameOf(s))+(s===me?' · 我':'')+'</label>'}
+$('state').innerHTML='<b>'+esc(nameOf(me))+'</b> · '+actions[+(latest('act',me)||0)]+'<small>'+esc(nameOf(3-me))+' · '+actions[+(latest('act',3-me)||0)]+'</small>';
+let fresh=rows.some(e=>e.kind==='信箱'&&e.seat!==me&&!latest('read'+e.id,me));
+$('nav').innerHTML=tabs.map((t,i)=>btn('<span>'+['💌','📔','🌠','🖼️','👒'][i]+'</span>'+t+(!i&&fresh?' •':''),"panel('"+t+"')")).join('');
+$('hint').textContent=fresh?'有新消息，去信箱看看吧':'点床、沙发、书和蛋糕，让团子动起来'}
+async function api(path,method='GET',data,extra={}){
+let res=await fetch(url+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined});
+if(!res.ok)throw Error(res.status===401?'登录失败或已过期，请重新登录':'请求失败 '+res.status+'，请检查配置和账号权限。');
+let t=await res.text();return t?JSON.parse(t):null}
+const rest='/rest/v1/home_events';
+async function sync(){
+if(!token||busy)return;let session=token,all=[];
+for(let i=0;;i+=100){let part=await api(rest+'?select=*&order=id.desc&limit=100&offset='+i);all.push(...part);if(part.length<100)break}
+if(session===token&&!busy){rows=all;render()}}
+async function save(kind,val){
+if(busy)throw Error('正在保存，请稍候');busy=true;
+try{let event={seat:me,kind,val:String(val)},next;
+if(token){let result=await api(rest,'POST',event,{Prefer:'return=representation'});next=[result[0],...rows]}
+else{next=[{...event,id:Date.now(),stamp:new Date().toISOString()},...rows];set('demo',JSON.stringify(next))}
+rows=next;render();if(fx&&ctx)tone(660,.1)
+}finally{busy=false}}
+async function remove(id){if(!confirm('删除这条记录？'))return;
+if(token)await api(rest+'?id=eq.'+id,'DELETE');let next=rows.filter(e=>e.id!==id);if(!token)set('demo',JSON.stringify(next));rows=next;render();panel($('title').textContent)}
+async function act(a){await save('act',a);box.close();toast(actions[a])}
+function pet(s){if(s===me)modal('今天想做什么？','<div class="opts">'+actions.map((v,i)=>btn(moods[i]+v,'act('+i+')')).join('')+'</div>'+btn('去换装',"panel('装扮')"));
+else modal('给 '+nameOf(s)+' 留个小动作','<div class="opts">'+['抱抱','亲亲','摸摸头','盖被子','送一束花','喂一口蛋糕','想你了'].map((v,i)=>btn(['🫂','💋','🤍','🌙','🌷','🍰','💭'][i]+v,"sendGift('"+v+"')")).join('')+'</div><small>她下次打开信箱就能看到。</small>')}
+async function sendGift(v){await save('信箱','♡ '+v);box.close();toast('已送到她的信箱 ♡')}
+async function pick(k,v){await save(k,v);panel('装扮')}
+function panel(t){
+if(t==='声音'){modal(t,'<div class="opts">'+btn(music?'停止音乐':'播放音乐','play()',!!music)+btn(fx?'关闭音效':'开启音效','effect()',fx)+'</div><small>声音只在当前设备播放。</small>');return}
+if(t==='装扮'){let hat=latest('hat',me)||(me===2?'4':'0');modal(t,'<h4>我的头套</h4><div class="opts">'+hats.map((v,i)=>btn(v,"pick('hat',"+i+")",hat==i)).join('')+'</div><small>可选：用自己的全身透明 PNG 替换当前造型。自定义图不会随动作变姿势。</small><input type="file" accept="image/*" id="file">'+btn('使用这张图','uploadPet()')+btn('恢复内置全身形象',"pick('pic"+hat+"','')")+'<h4>一起布置卧室</h4>'+['bed','sofa','cur','rug'].map((k,j)=>['床品','沙发','窗帘','地毯'][j]+'<div class="opts">'+themes.map((v,i)=>btn(v,"pick('"+k+"',"+i+")",(latest(k)??[0,1,0,3][j])==i)).join('')+'</div>').join(''));return}
+let items=rows.filter(e=>e.kind===t);
+modal(t,(t==='相册'?'<input id="file" type="file" accept="image/*"><small>照片压缩后保存，请另存原片。</small>':'')+'<textarea id="text" maxlength="2000" placeholder="'+({信箱:'想对她说的话…',日记:'今天，我们…',相册:'给照片配一句话（选填）',愿望:'想一起做的事…'})[t]+'"></textarea>'+btn(({信箱:'寄出这封信',日记:'写进日记',相册:'收进相册',愿望:'添加愿望'})[t],"post('"+t+"')",true)+'<div id="feed">'+(items.map(e=>item(e)).join('')||'<p>这里还空着，留下第一条回忆吧。</p>')+'</div>')}
+function item(e){let t=e.kind,v=e.val,id=e.id,own=e.seat===me,locked=t==='信箱'&&!own&&!latest('read'+id,me),done=latest('done'+id)==='1',pic='';
+if(t==='相册'){let a=JSON.parse(v);v=a.caption;pic='<img loading="lazy" alt="照片" src="'+esc(a.photo)+'">'}
+return '<article><small>'+esc(nameOf(e.seat))+' · '+new Date(e.stamp).toLocaleString('zh-CN')+'</small>'+(locked?btn('💌 拆开来信','openLetter('+id+')'):pic+'<p>'+(done?'✓ ':'')+esc(v)+'</p>')+(t==='愿望'?btn(done?'撤销完成':'一起完成啦','toggleWish('+id+')'):'')+(own?btn('删除','remove('+id+')'):'')+'</article>'}
+async function openLetter(id){await save('read'+id,1);refreshFeed('信箱')}
+async function toggleWish(id){await save('done'+id,latest('done'+id)==='1'?0:1);refreshFeed('愿望')}
+function refreshFeed(t){$('feed').innerHTML=rows.filter(e=>e.kind===t).map(item).join('')}
+async function photo(size){let f=$('file').files[0];if(!f)throw Error('请先选一张照片');let img=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,size/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();let v=c.toDataURL(size<500?'image/png':'image/jpeg',.75);if(v.length>850000)throw Error('照片过大，请换张小一点的');return v}
+async function uploadPet(){await pick('pic'+(latest('hat',me)||0),await photo(320))}
+async function post(t){let v=$('text').value.trim();if(t==='相册')v=JSON.stringify({photo:await photo(1000),caption:v});if(!v)throw Error('先写点什么吧');await save(t,v);panel(t)}
+function settings(){modal(token?'我的设置':'本机试玩','<small>'+(token?'双人小屋 · '+esc(nameOf(me)):'试玩记录仅保存在这里，登录后不会上传。')+'</small><input id="nick" maxlength="10" placeholder="我的名字" value="'+esc(latest('name',me))+'"><label>在一起的第一天<input id="date" type="date" max="'+today()+'" value="'+esc(latest('date'))+'"></label><div class="opts">'+btn('保存资料','profile()',true)+(token?btn('同步一次','manualSync()')+btn('退出登录','logout()'):btn('切换试玩身份','swap()'))+'</div>'+(token?'':'<h4>进入双人小屋</h4><small>首次填写项目网址和 Publishable key。请勿输入 secret key。</small><input id="url" placeholder="https://项目编号.supabase.co" value="'+esc(url)+'"><input id="key" placeholder="sb_publishable_…" value="'+esc(key)+'"><input id="email" autocomplete="username" type="email" placeholder="自己的邮箱"><input id="pw" autocomplete="current-password" type="password" placeholder="自己的密码">'+btn('登录','login()',true)))}
+async function profile(){let n=$('nick').value.trim(),d=$('date').value;if(d&&d>today())throw Error('纪念日不能在未来');if(n&&n!==nameOf(me))await save('name',n);if(d&&d!==latest('date'))await save('date',d);box.close()}
+function swap(){me=3-me;set('seat',me);box.close();render()}
+async function login(){
+let u=$('url').value.trim().replace(/\/$/,''),k=$('key').value.trim();
+if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(u)||!/^sb_publishable_[\w-]+$/.test(k))throw Error('请核对项目网址和公开密钥');
+url=u;key=k;let a=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pw').value});token=a.access_token;
+try{let member=await api('/rest/v1/home_members?select=seat');if(!member.length)throw Error('该账号没有小屋权限');me=member[0].seat;set('url',url);set('key',key);rows=[];await sync();box.close();B.innerHTML='';toast('欢迎回家');if(!latest('name',me))settings()}catch(e){reset();throw e}}
+function reset(){token='';rows=JSON.parse(get('demo')||'[]');me=+(get('seat')||1);render()}
+function logout(){api('/auth/v1/logout','POST').catch(()=>{});reset();B.innerHTML='';box.close()}
+async function manualSync(){await sync();box.close();toast('已同步')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+function audio(){ctx??=new AudioContext();ctx.resume()}
+function tone(f,d){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start();o.stop(t+d)}
+function play(){audio();if(music){clearInterval(music);music=null}else{let i=0;const tune=[392,494,587,0,440,659,587,494,330,392,494,0,440,392,294,0];let tick=()=>{let f=tune[i++%16];if(f)tone(f,1.3)};tick();music=setInterval(tick,520)}panel('声音')}
+function effect(){fx=!fx;if(fx){audio();tone(550,.3)}panel('声音')}
+document.addEventListener('click',()=>{if(fx&&window.AudioContext)audio()},{once:true});
+render();
+</script></html>
